@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>الجسم في ٤٠ دقيقة — الكوتش إقبال</title>
+<style>
+  :root{
+    --bg:#050505; --panel:#0C0C0E; --card:#141416; --card2:#1A1A1D;
+    --line:#232329; --line2:#33333B;
+    --ink:#FFFFFF; --soft:#DADADE; --muted:#9A9AA2; --faint:#6E6E76;
+    --cyan:#21CFFF; --cyan-hi:#5CDCFF; --gold:#EFBF04; --gold-hi:#FFD22E; --on-gold:#141005;
+    --bad:#ff6b6b;
+    --font:"Segoe UI","Tahoma","Arial",sans-serif;
+    --en:"Segoe UI","Arial",sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html{background:var(--bg)}
+  body{font-family:var(--font);color:var(--ink);line-height:1.85;background:var(--bg);-webkit-font-smoothing:antialiased}
+  .cyan{color:var(--cyan)} .gold{color:var(--gold)} .en{font-family:var(--en);direction:ltr;unicode-bidi:isolate}
+  b,strong{font-weight:700}
+
+  @page{ size:A4; margin:0; }
+  .page{
+    position:relative; width:210mm; min-height:297mm; background:var(--bg);
+    padding:15mm 16mm 18mm; overflow:hidden;
+    display:flex; flex-direction:column;
+  }
+  .page + .page{page-break-before:always}
+
+  /* running foot */
+  .foot{position:absolute; left:17mm; right:17mm; bottom:11mm;
+    display:flex; align-items:center; justify-content:space-between;
+    font-family:var(--en); font-size:9.5px; letter-spacing:.16em; color:var(--faint);
+    border-top:1px solid var(--line); padding-top:8px;}
+  .foot b{color:var(--cyan);font-weight:700}
+  .pg{color:var(--muted)}
+
+  /* headings */
+  .eyebrow{display:inline-block;font-family:var(--en);font-weight:700;font-size:10.5px;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--cyan);border:1px solid var(--line2);border-radius:100px;padding:5px 14px;margin-bottom:16px}
+  h1.t{font-size:30px;font-weight:800;line-height:1.25;letter-spacing:-.01em}
+  h2.t{font-size:26px;font-weight:800;line-height:1.3}
+  h2.t .u{position:relative}
+  .lead{color:var(--muted);font-size:14px;margin-top:10px;max-width:150mm}
+  p{font-size:13.5px}
+  .soft{color:var(--soft)}
+  .accent-line{width:54px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--cyan),var(--gold));margin:14px 0 22px}
+
+  /* cover */
+  .cover{padding:0;justify-content:flex-end;background:#000}
+  .cover__img{position:absolute;inset:0}
+  .cover__img img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:saturate(1.05) contrast(1.02)}
+  .cover__scrim{position:absolute;inset:0;background:
+     linear-gradient(180deg,rgba(5,5,5,.72) 0%,rgba(5,5,5,.25) 34%,rgba(5,5,5,.62) 62%,rgba(5,5,5,.97) 100%);}
+  .cover__glow{position:absolute;inset:0;background:
+     radial-gradient(60% 40% at 50% 8%,rgba(33,207,255,.20),transparent 70%),
+     radial-gradient(50% 40% at 84% 30%,rgba(239,191,4,.12),transparent 72%);}
+  .cover__top{position:absolute;top:16mm;left:0;right:0;text-align:center}
+  .cover__brand{font-family:var(--en);font-weight:800;letter-spacing:.32em;font-size:13px;color:#fff}
+  .cover__brand b{color:var(--cyan)}
+  .cover__in{position:relative;padding:0 16mm 24mm;text-align:center}
+  .cover__kick{font-family:var(--en);font-weight:700;letter-spacing:.28em;font-size:11px;color:var(--cyan);text-transform:uppercase;margin-bottom:14px}
+  .cover__big{font-family:var(--en);font-weight:800;line-height:.92;letter-spacing:-.02em}
+  .cover__big .l1{display:block;font-size:34px;color:var(--soft)}
+  .cover__big .l2{display:block;font-size:96px;color:#fff;text-shadow:0 4px 40px rgba(33,207,255,.35)}
+  .cover__big .l2 span{color:var(--gold)}
+  .cover__ar{font-size:30px;font-weight:800;margin-top:6px}
+  .cover__sub{display:inline-block;margin-top:22px;font-size:16px;font-weight:700;color:#fff;
+    background:rgba(0,0,0,.4);border:1px solid var(--line2);border-radius:100px;padding:9px 24px}
+  .cover__sub .dot{color:var(--gold)}
+  .cover__by{margin-top:18px;color:var(--soft);font-size:14px;letter-spacing:.02em}
+  .cover__by b{color:var(--gold)}
+
+  /* generic photo */
+  .photo{border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:#000;position:relative}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .photo .cap{position:absolute;left:0;right:0;bottom:0;padding:16px 14px 10px;font-size:11px;color:var(--soft);
+    background:linear-gradient(180deg,transparent,rgba(0,0,0,.82))}
+  .photo .cap b{color:var(--cyan)}
+
+  /* about layout */
+  .about{display:grid;grid-template-columns:1fr 62mm;gap:16px;align-items:stretch}
+  .about .photo{min-height:118mm}
+  .about .photo img{object-position:50% 24%}
+  .sign{margin-top:16px;font-size:15px;color:var(--soft)}
+  .sign b{color:var(--gold)}
+
+  /* pills / list */
+  .ul{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:10px}
+  .ul li{position:relative;padding-inline-start:22px;color:var(--soft);font-size:13px}
+  .ul li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:8px;height:8px;border-radius:50%;
+    background:var(--cyan);box-shadow:0 0 0 3px rgba(33,207,255,.16)}
+  .ul li b{color:#fff}
+  .ul.gold li::before{background:var(--gold);box-shadow:0 0 0 3px rgba(239,191,4,.16)}
+
+  /* result strip */
+  .results{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:6px}
+  .results .photo{aspect-ratio:4/3;background:#0A0A0C}
+  .results .photo img{object-fit:contain}
+  .results .photo .cap{background:linear-gradient(180deg,transparent,rgba(0,0,0,.9) 60%)}
+  .rtag{position:absolute;top:10px;inset-inline-start:10px;font-family:var(--en);font-weight:800;font-size:10px;
+    letter-spacing:.12em;color:var(--on-gold);background:var(--gold);padding:4px 9px;border-radius:6px}
+
+  /* cards */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 18px}
+  .card .ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:20px;margin-bottom:12px;
+    background:rgba(33,207,255,.10);border:1px solid rgba(33,207,255,.24)}
+  .card.g .ico{background:rgba(239,191,4,.10);border-color:rgba(239,191,4,.26)}
+  .card h3{font-size:16px;font-weight:800;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:12.5px}
+
+  /* two-col split for/notfor */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px}
+  .box{border-radius:14px;padding:20px 20px;border:1px solid var(--line)}
+  .box.good{background:linear-gradient(160deg,rgba(33,207,255,.08),rgba(33,207,255,.02));border-color:rgba(33,207,255,.3)}
+  .box.no{background:linear-gradient(160deg,rgba(255,107,107,.07),transparent);border-color:rgba(255,107,107,.3)}
+  .box h3{font-size:16px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:9px}
+  .box .mk{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:900;font-size:15px}
+  .box.good .mk{background:rgba(33,207,255,.18);color:var(--cyan)}
+  .box.no .mk{background:rgba(255,107,107,.16);color:var(--bad)}
+  .box li{font-size:12.5px}
+
+  /* banner */
+  .banner{background:linear-gradient(120deg,rgba(33,207,255,.10),rgba(239,191,4,.07));
+    border:1px solid var(--line2);border-radius:18px;padding:26px 28px;text-align:center;margin-top:auto}
+  .banner .tag{font-family:var(--en);font-weight:800;letter-spacing:.04em;font-size:22px;color:var(--cyan)}
+  .banner p{color:var(--soft);font-size:13.5px;margin-top:10px;max-width:150mm;margin-inline:auto}
+
+  /* facts row */
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+  .fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 10px;text-align:center}
+  .fact .n{font-family:var(--en);font-weight:800;font-size:26px;color:var(--gold);line-height:1}
+  .fact .l{color:var(--muted);font-size:11px;margin-top:7px}
+
+  /* workout table */
+  .plan-h{display:flex;align-items:baseline;gap:12px;margin:12px 0 6px}
+  .plan-h .day{font-family:var(--en);font-weight:800;font-size:12px;letter-spacing:.14em;color:var(--on-gold);
+    background:var(--gold);padding:4px 12px;border-radius:7px}
+  .plan-h .day.c{background:var(--cyan);color:#04121a}
+  .plan-h h3{font-size:15px;font-weight:800}
+  table{width:100%;border-collapse:separate;border-spacing:0;font-size:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  thead th{background:var(--panel);color:var(--muted);font-weight:700;font-size:11px;letter-spacing:.02em;
+    text-align:start;padding:6px 12px;border-bottom:1px solid var(--line)}
+  tbody td{padding:5px 12px;border-bottom:1px solid var(--line);color:var(--soft);line-height:1.45}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:rgba(255,255,255,.014)}
+  td.ex{font-weight:600;color:#fff}
+  td.ex .en{color:var(--muted);font-size:10.5px;font-weight:400}
+  .cell{color:var(--faint);font-family:var(--en);text-align:center}
+  .tgt{color:var(--cyan);font-family:var(--en);font-size:11px;white-space:nowrap}
+  .grp{display:inline-block;width:20px;font-family:var(--en);font-weight:800;color:var(--gold)}
+  .note-tip{margin-top:12px;font-size:12px;color:var(--muted);border:1px dashed var(--line2);border-radius:10px;padding:11px 14px}
+  .note-tip b{color:var(--cyan)}
+
+  /* faq */
+  .faq{display:flex;flex-direction:column;gap:16px;margin-top:6px}
+  .qa{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;border-inline-start:3px solid var(--cyan)}
+  .qa.g{border-inline-start-color:var(--gold)}
+  .qa h3{font-size:15px;font-weight:800;margin-bottom:7px;display:flex;gap:9px;align-items:center}
+  .qa h3 .q{font-family:var(--en);color:var(--cyan)}
+  .qa.g h3 .q{color:var(--gold)}
+  .qa p{color:var(--soft);font-size:12.5px;margin-bottom:5px}
+  .egbox{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin-top:8px;font-size:12px;color:var(--muted)}
+  .egbox b{color:#fff}
+
+  /* mistakes */
+  .mist{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+  .mist li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+    border-radius:11px;padding:12px 14px;color:var(--soft);font-size:12.5px;list-style:none}
+  .mist li .x{color:var(--bad);font-weight:900;flex:none;font-family:var(--en)}
+
+  /* nutrition split */
+  .nut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+  .nut .photo{aspect-ratio:16/10}
+
+  /* CTA final */
+  .cta-page{background:var(--bg)}
+  .steps{display:flex;flex-direction:column;gap:10px;margin:6px 0 14px}
+  .step{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:15px 18px}
+  .step .n{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;font-family:var(--en);
+    font-weight:800;font-size:16px;background:rgba(33,207,255,.12);border:1px solid rgba(33,207,255,.28);color:var(--cyan)}
+  .step h3{font-size:14.5px;font-weight:800;margin-bottom:2px}
+  .step p{color:var(--muted);font-size:12px}
+  .offer{background:linear-gradient(150deg,rgba(33,207,255,.10),rgba(239,191,4,.06));
+    border:1px solid var(--line2);border-radius:18px;padding:22px 28px;text-align:center}
+  .offer h2{font-size:23px;font-weight:800}
+  .offer p{color:var(--soft);font-size:13.5px;margin-top:10px;max-width:150mm;margin-inline:auto}
+  .bonus{display:inline-block;margin-top:16px;font-size:13px;font-weight:700;color:var(--gold);
+    background:rgba(239,191,4,.10);border:1px dashed rgba(239,191,4,.5);border-radius:100px;padding:8px 20px}
+  .cta-btn{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-weight:800;font-size:17px;color:var(--on-gold);
+    background:var(--gold);padding:15px 40px;border-radius:12px;text-decoration:none}
+  .cta-btn .en{font-family:var(--en);direction:ltr}
+  .contact{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+  .contact a,.contact span{font-family:var(--en);direction:ltr;font-size:12px;color:var(--soft);
+    border:1px solid var(--line2);border-radius:100px;padding:7px 16px;text-decoration:none}
+  .contact b{color:var(--cyan)}
+  .disc{border:1px dashed var(--line2);border-radius:12px;padding:13px 18px;color:var(--faint);font-size:11px;margin-top:20px;text-align:center}
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 — COVER ============ -->
+<section class="page cover">
+  <div class="cover__img"><img src="img/coach-hero.jpg" alt="الكوتش إقبال" /></div>
+  <div class="cover__scrim"></div>
+  <div class="cover__glow"></div>
+
+  <div class="cover__top">
+    <div class="cover__brand">IKBEL <b>COACHING</b></div>
+  </div>
+
+  <div class="cover__in">
+    <div class="cover__kick">BUILD MUSCLE · BURN FAT · NO BS</div>
+    <div class="cover__big">
+      <span class="l1">THE</span>
+      <span class="l2">40-<span>MINUTE</span></span>
+    </div>
+    <div class="cover__ar">الجسم في <span class="gold">٤٠ دقيقة</span></div>
+    <div class="cover__sub">ابنِ عضل <span class="dot">•</span> حرق دهون <span class="dot">•</span> بلا خرافات</div>
+    <div class="cover__by">دليل تدريبي جمّعو لك <b>الكوتش إقبال</b></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 2 — ABOUT ============ -->
+<section class="page">
+  <span class="eyebrow">مرحبا بيك</span>
+  <h1 class="t">شكونو <span class="cyan">الكوتش إقبال</span>؟</h1>
+  <div class="accent-line"></div>
+
+  <div class="about">
+    <div>
+      <p class="soft">أهلا، أنا إقبال — يعيّشك على تحميلك لـ«الجسم في ٤٠ دقيقة»!</p>
+      <p class="soft" style="margin-top:10px">أنا كوتش تدريب وتغذية، نعاون الناس يبسّطو تمارينهم، ينقّصو الدهون، يبنيو عضل، ويرجّعو الثقة في روحهم — بلا ما يعيشو حياة موديل فتنس.</p>
+      <p class="soft" style="margin-top:10px">من خلال الكوتشينغ متاعي، عاونت برشة ناس يبدّلو أجسامهم بطرق تدريب بسيطة تدخل <b>فعلاً</b> في حياتهم اليومية. بلا حشو، بلا خرافات — كان اللي يهمّ.</p>
+
+      <ul class="ul gold" style="margin-top:16px">
+        <li>تدريب ذكي: <b>٣٠ إلى ٤٠ دقيقة</b> في الحصة تكفي.</li>
+        <li>خطة تنجّم <b>فعلاً</b> تثبت عليها — موش برنامج مثالي على الورقة.</li>
+        <li>تركيز على الأساسيات اللي تجيب نتيجة، موش التفاصيل الصغيرة.</li>
+      </ul>
+
+      <p class="sign">و كان عندك سؤال، أنا قريب منك — راسلني على الواتساب بكلمة <b>«تدريب»</b> ونعاونك بكل فرحة.</p>
+    </div>
+    <div class="photo about__ph">
+      <img src="img/coach-hero.jpg" alt="الكوتش إقبال" />
+      <div class="cap"><b>الكوتش إقبال</b> — أريانة، تونس</div>
+    </div>
+  </div>
+
+  <div class="foot"><span>IKBEL <b>COACHING</b></span><span class="pg">01</span></div>
+</section>
+
+<!-- ============ PAGE 3 — REAL RESULTS ============ -->
+<section class="page">
+  <span class="eyebrow">نتائج حقيقية</span>
+  <h2 class="t">تبديلات من ناس <span class="cyan">حقيقيين</span> — حتّى انت تقدر</h2>
+  <p class="lead">موش صور فوتوشوب ولا وعود فارغة. هاذي أجسام تبدّلت بالالتزام على الأساسيات: تدريب منتظم، ماكلة مظبوطة، وصبر. نفس الطريق مفتوح قدّامك.</p>
+  <div class="accent-line"></div>
+
+  <div class="results">
+    <div class="photo"><span class="rtag">قبل / بعد</span><img src="img/ba-2.jpg" alt="تبديل" /><div class="cap">من نحيف لعضلات — <b>التزام موش سحر</b></div></div>
+    <div class="photo"><span class="rtag">قبل / بعد</span><img src="img/ba-3.jpg" alt="تبديل" /><div class="cap">بناء عضل + عادات ماكلة صحّية</div></div>
+    <div class="photo"><span class="rtag">قبل / بعد</span><img src="img/ba-1.jpg" alt="تبديل" /><div class="cap">النتيجة تجي كي تثبت على الخطة</div></div>
+  </div>
+
+  <div class="facts">
+    <div class="fact"><div class="n">٤٠</div><div class="l">دقيقة في الحصة تكفي</div></div>
+    <div class="fact"><div class="n">٢-٤</div><div class="l">حصص في الجمعة</div></div>
+    <div class="fact"><div class="n">٨</div><div class="l">أسابيع باش تبدا تشوف</div></div>
+    <div class="fact"><div class="n">٠</div><div class="l">خرافات ومكمّلات لازمة</div></div>
+  </div>
+
+  <div class="banner" style="margin-top:20px">
+    <div class="tag">STIMULATE, DON'T ANNIHILATE</div>
+    <p>فلسفة الكوتش إقبال: حفّز العضلة باش تكبر — ما تدمّرهاش. الثبات والذكاء يغلبو الشدّة العمياء.</p>
+  </div>
+
+  <div class="foot"><span>IKBEL <b>COACHING</b></span><span class="pg">02</span></div>
+</section>
+
+<!-- ============ PAGE 4 — THE PROGRAM ============ -->
+<section class="page">
+  <span class="eyebrow">البرنامج</span>
+  <h2 class="t">قوّة، رشاقة، وثقة — <span class="gold">بلا ما تعيش في الجيم</span></h2>
+  <p class="lead">هالخطة مصمّمة للناس اللي حابّين يولّيو أقوى وأنحف وأكثر ثقة، بلا ما يضيّعو حياتهم في القاعة. أغلب الحصص بين ٣٠ و٤٠ دقيقة. تتمرّن بقوّة، أما بذكاء. بلا حشو، بلا مجموعات ضايعة.</p>
+  <div class="accent-line"></div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="ico">💡</div>
+      <h3>علاش يخدم</h3>
+      <p>موش لازمك حصص ساعتين ولا ٦ أيام في الجمعة باش تبني عضل. في تجربتي مع ناس عاديين (موش موديلات يعيشو في الجيم)، برنامج بحجم أقل وشدّة أعلى يعطي نتيجة أحسن. تلزمك كان:</p>
+      <ul class="ul" style="margin-top:12px">
+        <li>شويّة حصص مركّزة في الجمعة</li>
+        <li>مجهود حقيقي في كل مجموعة</li>
+        <li>خطة تنجّم فعلاً تثبت عليها</li>
+      </ul>
+    </div>
+    <div class="card g">
+      <div class="ico">⚙️</div>
+      <h3>كيفاش يخدم</h3>
+      <p>هالطريقة المبسّطة تخلّيك تاخذ أكثر من أقل — كل تكرار وكل مجموعة يحسبو.</p>
+      <ul class="ul gold" style="margin-top:12px">
+        <li>تتمرّن <b>٢ إلى ٤ مرّات</b> في الجمعة حسب وقتك</li>
+        <li>تتمرّن <b>قريب من الفشل</b> بتقنية صحيحة</li>
+        <li>تتقدّم بزيادة تكرارات، وزن، أو تحكّم أحسن كل أسبوع</li>
+      </ul>
+      <p style="margin-top:10px;color:var(--soft)"><b class="cyan">جودة، موش كمّية.</b> مجموعات أقل = تركيز أكثر = ثبات أحسن = نتيجة أحسن.</p>
+    </div>
+  </div>
+
+  <div class="banner">
+    <div class="tag" style="font-size:19px;color:var(--gold)">موش لازمك وقت أكثر</div>
+    <p>تلزمك خطة تستغلّ أحسن استغلال للوقت اللي عندك. هاذاكا اللي باش يعطيك هالدليل.</p>
+  </div>
+
+  <div class="foot"><span>IKBEL <b>COACHING</b></span><span class="pg">03</span></div>
+</section>
+
+<!-- ============ PAGE 5 — WHO / HOW TO READ ============ -->
+<section class="page">
+  <span class="eyebrow">لِمَن هذا</span>
+  <h2 class="t">هل هالبرنامج <span class="cyan">مناسب</span> ليك؟</h2>
+  <div class="accent-line"></div>
+
+  <div class="split">
+    <div class="box good">
+      <h3><span class="mk">✓</span> هالبرنامج ليك كان:</h3>
+      <ul class="ul">
+        <li>عندك وقت محدود وحابب تستغلّو مليح</li>
+        <li>تحب تولّي في فورمة بلا ما تقلب حياتك</li>
+        <li>عييت من تعقيد التمارين والدايت</li>
+        <li>تحب طريقة بسيطة تنجّم تثبت عليها</li>
+      </ul>
+    </div>
+    <div class="box no">
+      <h3><span class="mk">✕</span> موش ليك كان:</h3>
+      <ul class="ul">
+        <li>تحب الحصص الطويلة والحجم العالي جداً</li>
+        <li>تدوّر على برنامج باور ليفتينغ / أقصى وزن (1RM)</li>
+        <li>تحب تقعد ساعتين في القاعة كل نهار</li>
+      </ul>
+    </div>
+  </div>
+
+  <span class="eyebrow" style="margin-top:26px">الخطط</span>
+  <h2 class="t">٣ خطط — <span class="gold">اختار اللي تلحقو</span></h2>
+  <p class="lead">تحت باش تلقى ٣ خطط تدريب. أيّ وحدة منهم تبني عضل، بشرط تثبت عليها. ما تلحقش تمشي ٤ مرّات في الجمعة كل أسبوع؟ إذن ما تختارش خطة الـ٤ أيام. اختار اللي تنجّم <b>فعلاً</b> تكمّلها.</p>
+
+  <p class="soft" style="margin-top:6px">في كل تمرين، عمّل كل مجموعة بأثقل وزن تنجّم تستعملو بتقنية صحيحة، ضمن عدد التكرارات المطلوب.</p>
+
+  <table style="margin-top:14px">
+    <thead><tr><th>التمرين</th><th style="text-align:center">مجموعة ١</th><th style="text-align:center">مجموعة ٢</th><th>ملاحظات</th></tr></thead>
+    <tbody>
+      <tr><td class="ex"><span class="grp">1A</span> ضغط مائل <span class="en">Incline Press</span></td><td class="cell">45 × 12</td><td class="cell">45 × 9</td><td>حسّيت مليح، الرجلين بعرض الكتف</td></tr>
+    </tbody>
+  </table>
+  <div class="note-tip"><b>مثال على التتبّع:</b> سجّل الوزن × التكرارات في كل حصة، وحاول تغلب أرقامك أسبوع بأسبوع. هكّا تضمن الحمل المتدرّج — أهم مبدأ في التدريب.</div>
+
+  <div class="foot"><span>IKBEL <b>COACHING</b></span><span class="pg">04</span></div>
+</section>
+
+<!-- ============ PAGE 6 — 2 DAY PLAN ============ -->
+<section class="page">
+  <span class="eyebrow">الخطة الأولى</span>
+  <h2 class="t">خطة <span class="cyan">يومين</span> — جسم كامل</h2>
+  <p class="lead">في كل تمرين، عمّل مجموعتين بوزن تنجّم تدفعو بقوّة لـ ٨–١٥ تكرار.</p>
+  <div class="accent-line"></div>
+
+  <div class="plan-h"><span class="day c">اليوم ١</span><h3>Full Body</h3></div>
+  <table>
+    <thead><tr><th>التمرين</th><th style="text-align:center">مجموعة ١</th><th style="text-align:center">مجموعة ٢</th><th>ملاحظات</th></tr></thead>
+    <tbody>
+      <tr><td class="ex"><span class="grp">1A</span> ضغط مائل <span class="en">Incline Press</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+      <tr><td class="ex"><span class="grp">1B</span> تجذيف بسند الصدر <span class="en">Chest Supported Row</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+      <tr><td class="ex"><span class="grp">2A</span> سكوات جوبلت <span class="en">Goblet Squat</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+      <tr><td class="ex"><span class="grp">2B</span> تمرين البطن <span class="en">Sit Up</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+      <tr><td class="ex"><span class="grp">3A</span> رفع جانبي <span class="en">Lateral Raise</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+      <tr><td class="ex"><span class="grp">3B</span> بايسبس دمبل <span class="en">DB Curls</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+      <tr><td class="ex"><span class="grp">3C</span> ترايسبس دمبل <span class="en">DB Skullcrusher</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+    </tbody>
+  </table>
+
+  <div class="plan-h"><span class="day">اليوم ٢</span><h3>Full Body</h3></div>
+  <table>
+    <thead><tr><th>التمرين</th><th style="text-align:center">مجموعة ١</th><th style="text-align:center">مجموعة ٢</th><th>ملاحظات</th></tr></thead>
+    <tbody>
+      <tr><td class="ex"><span class="grp">1A</span> ضغط بالجسم <span class="en">Push Ups</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+      <tr><td class="ex"><span class="grp">1B</span> رومانيان ديدليفت دمبل <span class="en">DB Romanian Deadlift</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+      <tr><td class="ex"><span class="grp">2A</span> لانج بالمشي دمبل <span class="en">DB Walking Lunge</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+      <tr><td class="ex"><span class="grp">2B</span> تجذيف بيد وحدة <span class="en">Single-Arm DB Row</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+      <tr><td class="ex"><span class="grp">3A</span> بايسبس حبل مطرقة <span class="en">Rope Hammer Curls</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+      <tr><td class="ex"><span class="grp">3B</span> ترايسبس حبل <span class="en">Rope Pushdowns</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+    </tbody>
+  </table>
+
+  <div class="note-tip"><b>ملاحظة:</b> التمارين اللي عندها نفس الرقم (1A/1B) اعملهم بالتناوب — مجموعة من هذا، راحة قصيرة، مجموعة من هذاكا. يربح وقت ويزيد الشدّة.</div>
+
+  <div class="foot"><span>IKBEL <b>COACHING</b></span><span class="pg">05</span></div>
+</section>
+
+<!-- ============ PAGE 7 — 3 DAY PLAN ============ -->
+<section class="page">
+  <span class="eyebrow">الخطة الثانية</span>
+  <h2 class="t">خطة <span class="cyan">٣ أيام</span> — جسم كامل</h2>
+  <p class="lead">في كل تمرين، عمّل مجموعتين بوزن تنجّم تدفعو بقوّة لـ ٨–١٥ تكرار.</p>
+  <div class="accent-line"></div>
+
+  <div class="plan-h"><span class="day c">اليوم ١</span><h3>Full Body</h3></div>
+  <table>
+    <thead><tr><th>التمرين</th><th style="text-align:center">مجموعة ١</th><th style="text-align:center">مجموعة ٢</th><th>ملاحظات</th></tr></thead>
+    <tbody>
+      <tr><td class="ex"><span class="grp">1A</span> ضغط مائل <span class="en">Incline Press</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+      <tr><td class="ex"><span class="grp">1B</span> تجذيف بسند الصدر <span class="en">Chest Supported Row</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+      <tr><td class="ex"><span class="grp">2A</span> سكوات جوبلت <span class="en">Goblet Squat</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+      <tr><td class="ex"><span class="grp">2B</span> تمرين البطن <span class="en">Sit Up</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+      <tr><td class="ex"><span class="grp">3A</span> رفع جانبي <span class="en">Lateral Raise</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+      <tr><td class="ex"><span class="grp">3B</span> بايسبس دمبل <span class="en">DB Curls</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+      <tr><td class="ex"><span class="grp">3C</span> ترايسبس دمبل <span class="en">DB Skullcrusher</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+    </tbody>
+  </table>
+
+  <div class="plan-h"><span class="day">اليوم ٢</span><h3>Full Body</h3></div>
+  <table>
+    <thead><tr><th>التمرين</th><th style="text-align:center">مجموعة ١</th><th style="text-align:center">مجموعة ٢</th><th>ملاحظات</th></tr></thead>
+    <tbody>
+      <tr><td class="ex"><span class="grp">1A</span> ضغط بالجسم <span class="en">Push Ups</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+      <tr><td class="ex"><span class="grp">1B</span> رومانيان ديدليفت دمبل <span class="en">DB Romanian Deadlift</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+      <tr><td class="ex"><span class="grp">2A</span> لانج خلفي <span class="en">Reverse Lunge</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+      <tr><td class="ex"><span class="grp">2B</span> تجذيف بيد وحدة <span class="en">Single-Arm DB Row</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+      <tr><td class="ex"><span class="grp">3A</span> بايسبس مائل دمبل <span class="en">DB Incline Curl</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+      <tr><td class="ex"><span class="grp">3B</span> ترايسبس فوق الراس دمبل <span class="en">DB OH Extension</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+    </tbody>
+  </table>
+
+  <div class="plan-h"><span class="day" style="background:var(--soft)">اليوم ٣</span><h3>Full Body</h3></div>
+  <table>
+    <thead><tr><th>التمرين</th><th style="text-align:center">مجموعة ١</th><th style="text-align:center">مجموعة ٢</th><th>ملاحظات</th></tr></thead>
+    <tbody>
+      <tr><td class="ex"><span class="grp">1A</span> ضغط الرجلين <span class="en">Leg Press</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+      <tr><td class="ex"><span class="grp">1B</span> ضغط الصدر دمبل <span class="en">DB Bench Press</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+      <tr><td class="ex"><span class="grp">2A</span> تجذيف هيلمز <span class="en">Helms Row</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+      <tr><td class="ex"><span class="grp">2B</span> لانج بالمشي دمبل <span class="en">DB Walking Lunge</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+      <tr><td class="ex"><span class="grp">3A</span> بايسبس حبل مطرقة <span class="en">Rope Hammer Curl</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+      <tr><td class="ex"><span class="grp">3B</span> ترايسبس حبل <span class="en">Rope Tricep Pushdown</span></td><td class="cell">—</td><td class="cell">—</td><td></td></tr>
+    </tbody>
+  </table>
+
+  <div class="foot"><span>IKBEL <b>COACHING</b></span><span class="pg">06</span></div>
+</section>
+
+<!-- ============ PAGE 8 — 4 DAY UPPER/LOWER ============ -->
+<section class="page">
+  <span class="eyebrow">الخطة الثالثة</span>
+  <h2 class="t">خطة <span class="cyan">٤ أيام</span> — علوي / سفلي</h2>
+  <p class="lead">في كل تمرين، عمّل كل مجموعة بوزن تدفعو بقوّة ضمن عدد التكرارات المطلوب.</p>
+  <div class="accent-line"></div>
+
+  <div class="plan-h"><span class="day c">اليوم ١ · علوي</span><h3>Upper</h3></div>
+  <table>
+    <thead><tr><th>التمرين</th><th>الهدف</th><th style="text-align:center">م١</th><th style="text-align:center">م٢</th></tr></thead>
+    <tbody>
+      <tr><td class="ex"><span class="grp">1A</span> ضغط مائل <span class="en">Incline Press</span></td><td class="tgt">2 × 8-12</td><td class="cell">—</td><td class="cell">—</td></tr>
+      <tr><td class="ex"><span class="grp">1B</span> تجذيف بسند الصدر <span class="en">Chest Supported Row</span></td><td class="tgt">2 × 8-12</td><td class="cell">—</td><td class="cell">—</td></tr>
+      <tr><td class="ex"><span class="grp">2A</span> ضغط الصدر آلة <span class="en">Machine Chest Press</span></td><td class="tgt">2 × 8-12</td><td class="cell">—</td><td class="cell">—</td></tr>
+      <tr><td class="ex"><span class="grp">2B</span> تجذيف كابل جالس <span class="en">Seated Cable Row</span></td><td class="tgt">2 × 8-12</td><td class="cell">—</td><td class="cell">—</td></tr>
+      <tr><td class="ex"><span class="grp">3A</span> بايسبس دمبل <span class="en">DB Curl</span></td><td class="tgt">2 × 8-15</td><td class="cell">—</td><td class="cell">—</td></tr>
+      <tr><td class="ex"><span class="grp">3B</span> ترايسبس دمبل <span class="en">DB Skullcrusher</span></td><td class="tgt">2 × 8-15</td><td class="cell">—</td><td class="cell">—</td></tr>
+    </tbody>
+  </table>
+
+  <div class="plan-h"><span class="day">اليوم ٢ · سفلي</span><h3>Lower</h3></div>
+  <table>
+    <thead><tr><th>التمرين</th><th>الهدف</th><th style="text-align:center">م١</th><th style="text-align:center">م٢</th></tr></thead>
+    <tbody>
+      <tr><td class="ex"><span class="grp">1A</span> سكوات جوبلت <span class="en">Goblet Squat</span></td><td class="tgt">2 × 8-15</td><td class="cell">—</td><td class="cell">—</td></tr>
+      <tr><td class="ex"><span class="grp">1B</span> بطن بالرجلين مثبّتة <span class="en">Feet Anchored Sit Up</span></td><td class="tgt">2 × 8-15</td><td class="cell">—</td><td class="cell">—</td></tr>
+      <tr><td class="ex"><span class="grp">2A</span> رومانيان ديدليفت دمبل <span class="en">DB Romanian Deadlift</span></td><td class="tgt">2 × 8-15</td><td class="cell">—</td><td class="cell">—</td></tr>
+      <tr><td class="ex"><span class="grp">2B</span> رفع جانبي بسند الصدر <span class="en">Chest-Supported Laterals</span></td><td class="tgt">2 × 8-15</td><td class="cell">—</td><td class="cell">—</td></tr>
+      <tr><td class="ex"><span class="grp">3</span> لانج بالمشي <span class="en">Walking Lunges</span></td><td class="tgt">1 × 8-12 / رجل</td><td class="cell">—</td><td class="cell">—</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note-tip"><b>كمّلة الخطة</b> (اليوم ٣ علوي · اليوم ٤ سفلي) في الصفحة الجاية.</div>
+
+  <div class="foot"><span>IKBEL <b>COACHING</b></span><span class="pg">07</span></div>
+</section>
+
+<!-- ============ PAGE 9 — 4 DAY CONT ============ -->
+<section class="page">
+  <span class="eyebrow">الخطة الثالثة · تكملة</span>
+  <h2 class="t">٤ أيام — <span class="cyan">علوي / سفلي</span> (تكملة)</h2>
+  <div class="accent-line"></div>
+
+  <div class="plan-h"><span class="day c">اليوم ٣ · علوي</span><h3>Upper</h3></div>
+  <table>
+    <thead><tr><th>التمرين</th><th>الهدف</th><th style="text-align:center">م١</th><th style="text-align:center">م٢</th></tr></thead>
+    <tbody>
+      <tr><td class="ex"><span class="grp">1A</span> ضغط مسطّح دمبل <span class="en">Flat DB Press</span></td><td class="tgt">2 × 8-12</td><td class="cell">—</td><td class="cell">—</td></tr>
+      <tr><td class="ex"><span class="grp">1B</span> تجذيف بيد وحدة <span class="en">Single-Arm DB Row</span></td><td class="tgt">2 × 8-12</td><td class="cell">—</td><td class="cell">—</td></tr>
+      <tr><td class="ex"><span class="grp">2A</span> ضغط بالجسم <span class="en">Push Ups</span></td><td class="tgt">2 × 8-15</td><td class="cell">—</td><td class="cell">—</td></tr>
+      <tr><td class="ex"><span class="grp">2B</span> سحب علوي <span class="en">Lat Pull Down</span></td><td class="tgt">2 × 8-15</td><td class="cell">—</td><td class="cell">—</td></tr>
+      <tr><td class="ex"><span class="grp">3A</span> بايسبس حبل مطرقة <span class="en">Rope Hammer Curl</span></td><td class="tgt">2 × 8-15</td><td class="cell">—</td><td class="cell">—</td></tr>
+      <tr><td class="ex"><span class="grp">3B</span> ترايسبس حبل <span class="en">Rope Tricep Pushdown</span></td><td class="tgt">2 × 8-15</td><td class="cell">—</td><td class="cell">—</td></tr>
+    </tbody>
+  </table>
+
+  <div class="plan-h"><span class="day">اليوم ٤ · سفلي</span><h3>Lower</h3></div>
+  <table>
+    <thead><tr><th>التمرين</th><th>الهدف</th><th style="text-align:center">م١</th><th style="text-align:center">م٢</th></tr></thead>
+    <tbody>
+      <tr><td class="ex"><span class="grp">1A</span> مثنّي الرجل آلة <span class="en">Leg Curl</span></td><td class="tgt">2 × 8-15</td><td class="cell">—</td><td class="cell">—</td></tr>
+      <tr><td class="ex"><span class="grp">1B</span> رفع الركبة / الرجل <span class="en">Leg / Knee Raises</span></td><td class="tgt">2 × 8-15</td><td class="cell">—</td><td class="cell">—</td></tr>
+      <tr><td class="ex"><span class="grp">2A</span> ضغط الرجلين <span class="en">Leg Press</span></td><td class="tgt">2 × 8-15</td><td class="cell">—</td><td class="cell">—</td></tr>
+      <tr><td class="ex"><span class="grp">2B</span> رفع جانبي دمبل <span class="en">DB Lateral Raises</span></td><td class="tgt">2 × 8-15</td><td class="cell">—</td><td class="cell">—</td></tr>
+      <tr><td class="ex"><span class="grp">3</span> سكوات بلغاري <span class="en">Bulgarian Split Squat</span></td><td class="tgt">2 × 8-15</td><td class="cell">—</td><td class="cell">—</td></tr>
+    </tbody>
+  </table>
+
+  <div class="banner">
+    <div class="tag" style="font-size:18px">لقّيت التمرين اللي يعجبك؟ اثبت عليه.</div>
+    <p>ما فماش «أحسن تمرين». فما كان التمرين اللي تنجّم تعملو بلا وجيعة مفاصل، وتدفع فيه بقوّة بثبات. كي تلقاهم — اثبت عليهم على الأقل ٨ أسابيع قبل ما تبدّل.</p>
+  </div>
+
+  <div class="foot"><span>IKBEL <b>COACHING</b></span><span class="pg">08</span></div>
+</section>
+
+<!-- ============ PAGE 10 — FAQ 1 ============ -->
+<section class="page">
+  <span class="eyebrow">أسئلة شائعة</span>
+  <h2 class="t">الإحماء و <span class="gold">اختيار الوزن</span></h2>
+  <div class="accent-line"></div>
+
+  <div class="faq">
+    <div class="qa">
+      <h3><span class="q">Q</span> كيفاش تسخّن؟</h3>
+      <p>قبل أوّل تمرين، اعمل مجموعة ولا زوز خفاف من نفس الحركة. ما تلزمش تمطيط (stretching). كان تدرّب نفس الحركة بوزن خفيف باش تنشّط العضلة.</p>
+      <div class="egbox">مثال: كان أوّل مجموعة خدمة متاعك <b>ضغط دمبل بـ ٢٠ كغ</b>:<br>• مجموعة ١: ١٠ كغ × ١٠ تكرار &nbsp; • مجموعة ٢: ١٥ كغ × ٥ تكرار &nbsp; ← بعدها تبدا الخدمة بـ ٢٠ كغ</div>
+      <p style="margin-top:8px">خلّيه خفيف وسلس. ما تتعبش روحك. الهدف تسخّن، موش تنهك.</p>
+    </div>
+
+    <div class="qa g">
+      <h3><span class="q">Q</span> كيفاش تختار الوزن المناسب؟</h3>
+      <p>في الأسبوع الأوّل، استعمل مجموعات الإحماء باش تلقى الوزن المناسب لكل حركة. زيد في الوزن بقفزات صغيرة حتّى تلقى وزن يتحدّاك ضمن التكرارات المطلوبة.</p>
+      <div class="egbox">كان التمرين يطلب <b>٨–١٢ تكرار</b> ضغط دمبل، وتظن روحك قريب من ٢٠ كغ:<br>• ١٠ كغ × ١٠ (ساهل) &nbsp; • ١٥ كغ × ٦ (مازال خفيف) &nbsp; • تجرّب ٢٠ كغ وتعمل ١٠ تكرار قوية وتنجّم تزيد ١-٢ = <b>هذا وزن الخدمة متاعك</b></div>
+    </div>
+
+    <div class="qa">
+      <h3><span class="q">i</span> نصائح سريعة</h3>
+      <ul class="ul" style="margin-top:2px">
+        <li>وصلت لأعلى التكرارات بساهل وتنجّم تزيد؟ الوزن خفيف — زيد المرّة الجاية.</li>
+        <li>ما وصلتش حتّى لأقل التكرارات (٥ بركة وهو يقول ٨–١٢)؟ ثقيل — نقّص.</li>
+        <li>المجموعات لازم تكون صعيبة: للفشل، ولا خلّي ١-٢ تكرار «في الخزّان».</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot"><span>IKBEL <b>COACHING</b></span><span class="pg">09</span></div>
+</section>
+
+<!-- ============ PAGE 11 — FAQ 2 ============ -->
+<section class="page">
+  <span class="eyebrow">أسئلة شائعة</span>
+  <h2 class="t">التقدّم و <span class="gold">تبديل التمارين</span></h2>
+  <div class="accent-line"></div>
+
+  <div class="faq">
+    <div class="qa">
+      <h3><span class="q">Q</span> كيفاش تتقدّم كل أسبوع؟</h3>
+      <p>بما اللي هالبرنامج حجمه أقل ووقتو مركّز، التقدّم هو المفتاح. تعمل شويّة مجموعات لكل عضلة — إذن لازم كل وحدة تحسب. كل تمرين عندو مجال تكرارات (مثلاً ٨–١٢). خدمتك تعمل تحسينات صغيرة مع الوقت بـ:</p>
+      <ul class="ul gold" style="margin-top:8px">
+        <li>زيادة <b>تكرارات</b> بنفس الوزن</li>
+        <li>زيادة شويّة <b>وزن</b> كي توصل لأعلى المجال</li>
+        <li>تحسين <b>التقنية والتحكّم</b> في نفس الوزن/التكرار</li>
+      </ul>
+      <div class="egbox">مثال — بايسبس بـ ١٢ كغ:<br>• أسبوع ١: ١٠ تكرار &nbsp; • أسبوع ٢: ١٢ تكرار &nbsp; • أسبوع ٣: تجرّب ١٤ كغ وتعمل ٨ تكرار → وبعدها تعاود الدورة.</div>
+      <p style="margin-top:8px">ما تقلقش كان الأرقام ما تحرّكوش كل أسبوع. الدفع بقوّة قريب من الفشل هو اللي يحفّز نمو العضل. اثبت عليه، والتكرارات باش تجي بروحها. سجّل دايماً واهدف تغلب أرقامك.</p>
+    </div>
+
+    <div class="qa g">
+      <h3><span class="q">Q</span> تنجّم تبدّل تمرين؟</h3>
+      <p>كان تمرين ما حسّيتوش مليح، ولا ما عندكش العتاد، ولا كان تفضّل حاجة أخرى — بدّلو. كان تثبّت اللي التمرين الجديد يشغّل نفس العضلة.</p>
+      <ul class="ul" style="margin-top:6px">
+        <li>ما تنجّمش تعمل ضغط مائل دمبل؟ جرّب ضغط آلة.</li>
+        <li>ما فماش ضغط رجلين؟ سكوات سميث ولا سكوات بلغاري.</li>
+        <li>ما تحبش تجذيف بسند الصدر؟ اعمل تجذيف منحني (Bent Over Row).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot"><span>IKBEL <b>COACHING</b></span><span class="pg">10</span></div>
+</section>
+
+<!-- ============ PAGE 12 — NUTRITION + MISTAKES ============ -->
+<section class="page">
+  <span class="eyebrow">كلمة على التغذية</span>
+  <h2 class="t">التدريب يهدّم، <span class="cyan">الماكلة والراحة يبنيو</span></h2>
+  <p class="lead">هالدليل مركّز على التدريب — أما كان حابب تعرف كيفاش تاكل باش تنقّص دهون وتبني عضل، هاك الأساسيات في سطور. ابدا بيهم وعدّل حسب النتيجة.</p>
+  <div class="accent-line"></div>
+
+  <div class="nut">
+    <div class="photo"><img src="img/nutrition-prep.jpg" alt="تحضير الماكلة" /><div class="cap"><b>وزن ماكلتك</b> — التقدير بالعين يغلط</div></div>
+    <div class="photo"><img src="img/nutrition-kitchen.jpg" alt="ماكلة صحية" /><div class="cap">بروتين + كارب + دهون صحّية في كل وجبة</div></div>
+  </div>
+
+  <div class="cards" style="margin-top:14px">
+    <div class="card">
+      <div class="ico">🥩</div>
+      <h3>القاعدة الغذائية</h3>
+      <ul class="ul" style="margin-top:2px">
+        <li><b>سعرات:</b> عجز باش تنقّص، فائض بسيط باش تكبّر.</li>
+        <li><b>بروتين:</b> ١.٦ إلى ٢.٢ غ لكل كيلو من وزنك.</li>
+        <li><b>ماء:</b> ٢.٥ إلى ٣.٥ لتر في النهار.</li>
+        <li><b>نوم:</b> ٧ إلى ٩ ساعات — أقوى مكمّل استشفاء.</li>
+      </ul>
+    </div>
+    <div class="card g">
+      <div class="ico">🎯</div>
+      <h3>كلام صريح</h3>
+      <p>أغلب الناس ما يفشلوش على خاطر ما يعرفوش شنوّة يعملو. يفشلو على خاطر ما يثبتوش. لهذا الكوتشينغ والمحاسبة يعملو الفرق: نعاونك تثبت، تعدّل كي تخمّ الحياة، وتكمّل فعلاً.</p>
+    </div>
+  </div>
+
+  <span class="eyebrow" style="margin-top:22px">أخطاء شائعة</span>
+  <ul class="mist">
+    <li><span class="x">✕</span> تبدّل البرنامج والدايت كل جمعة قبل ما تعطيهم وقت.</li>
+    <li><span class="x">✕</span> تهمل البروتين وتركّز كان عالكارديو.</li>
+    <li><span class="x">✕</span> تقارن روحك بناس على الأنستغرام.</li>
+    <li><span class="x">✕</span> تعتمد عالمكمّلات وتنسى الماكلة الحقيقية.</li>
+    <li><span class="x">✕</span> تدرّب بشدّة وتنام ٤ ساعات وتستغرب علاش ما تتقدّمش.</li>
+    <li><span class="x">✕</span> ما تسجّلش تمارينك، فما تعرفش كان تتقدّم ولا لا.</li>
+  </ul>
+
+  <div class="foot"><span>IKBEL <b>COACHING</b></span><span class="pg">11</span></div>
+</section>
+
+<!-- ============ PAGE 13 — COACHING OFFER / CTA ============ -->
+<section class="page cta-page">
+  <span class="eyebrow">عرض خاص</span>
+  <h2 class="t">حابب <span class="cyan">كوتش في ركنك</span>؟</h2>
+  <p class="lead">توّا عندك كل شي باش تبدا وحدك. أما كان حابب تنجّي التخمين نهائياً — خطة مبنية على هدفك <b>انت</b>، وكوتشينغ ١-١ حقيقي يخلّيك ثابت — هاذا القسم ليك.</p>
+  <div class="accent-line"></div>
+
+  <div class="steps">
+    <div class="step"><span class="n">1</span><div><h3>قدّم طلبك</h3><p>راسلني على الواتساب بكلمة «تدريب» وقولّي على هدفك ووضعيتك الحالية.</p></div></div>
+    <div class="step"><span class="n">2</span><div><h3>مكالمة قصيرة مجّانية</h3><p>نتكلّمو دقايق باش نشوفو كان الكوتشينغ يناسبك — بلا ضغط بيع.</p></div></div>
+    <div class="step"><span class="n">3</span><div><h3>خطتك الخاصة</h3><p>تاخذ برنامج تدريب وتغذية مفصّل على قيسك، مع متابعة ومحاسبة أسبوعية.</p></div></div>
+  </div>
+
+  <div class="offer">
+    <h2>الكوتشينغ الشخصي <span class="gold">١-١</span> مع الكوتش إقبال</h2>
+    <p>للناس المشغولين اللي حابّين ينقّصو دهون، يبنيو عضل، ويثبتو — بلا ما يقعدو ساعات في الجيم ولا يعملو دايت متطرّف.</p>
+    <span class="bonus">🎁 بونص هالأسبوع: كان تسجّل في ٧ أيام، تاخذ أسبوع كوتشينغ مجّاني</span>
+    <div><a class="cta-btn" href="https://wa.me/21622458093?text=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8">ابدا تبديلك الآن &nbsp;<span class="en">→ WhatsApp</span></a></div>
+    <div class="contact">
+      <a href="https://wa.me/21622458093"><b>WhatsApp:</b> +216 22 458 093</a>
+      <a href="https://ikbel123.netlify.app/"><b>Web:</b> ikbel123.netlify.app</a>
+      <span><b>IG:</b> @ikbel.coaching</span>
+    </div>
+  </div>
+
+  <p style="text-align:center;margin-top:16px;color:var(--soft);font-size:14px">الأماكن محدودة باش كل مشترك ياخذ اهتمام كامل. يعيّشك على القراية — نتمنّى يفيدك!<br><b class="gold">— الكوتش إقبال</b></p>
+
+  <div class="disc" style="margin-top:14px">⚕️ إخلاء مسؤولية: هالمحتوى معلومات تثقيفية عامة، موش نصيحة طبية. استشر مختص قبل أي تبديل كبير في الماكلة، التدريب، أو المكمّلات — خاصة كان عندك حالة صحية.</div>
+
+  <div class="foot"><span>IKBEL <b>COACHING</b> · أريانة، تونس</span><span class="pg">12</span></div>
+</section>
+
+</body>
+</html>
